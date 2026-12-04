@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Clarified `min`, `max` and `count` in the Histogram Object: `min` and `max` are the outer edges of the first and last bucket
+
 ## [v2.0.0]
 
 - No changes required, please see [v2.0.0-beta.1](#v200-beta1) for details.

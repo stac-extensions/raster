@@ -323,7 +323,7 @@
       "properties": {
         "count": {
           "title": "number of buckets",
-          "type": "number"
+          "type": "integer"
         },
         "min": {
           "title": "Minimum value of the buckets",

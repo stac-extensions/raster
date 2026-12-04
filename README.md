@@ -144,12 +144,14 @@ In the following value definition example, 185 meters must be substracted from t
 The distribution of pixel values of a band can be provided with a histogram object. Those values are sampled in buckets.
 A histogram object is atomic and all fields are **REQUIRED**.
 
-| Field Name | Type      | Description                                                                 |
-| ---------- | --------- | --------------------------------------------------------------------------- |
-| count      | number    | number of buckets of the distribution.                                      |
-| min        | number    | minimum value of the distribution. Also the mean value of the first bucket. |
-| max        | number    | minimum value of the distribution. Also the mean value of the last bucket.  |
-| buckets    | \[number] | Array of integer indicating the number of pixels included in the bucket.    |
+| Field Name | Type       | Description                                                                                                                                  |
+| ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| count      | integer    | Number of buckets. MUST be equal to the number of entries in `buckets`.                                                                      |
+| min        | number     | Lower bound of the histogram, i.e. the lower edge of the first bucket. It may differ from the minimum pixel value (see [`statistics`][stats]). |
+| max        | number     | Upper bound of the histogram, i.e. the upper edge of the last bucket. It may differ from the maximum pixel value (see [`statistics`][stats]).  |
+| buckets    | \[integer] | Array of integer indicating the number of pixels included in the bucket.                                                                     |
+
+[stats]: https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#statistics-object
 
 The information in histogram objects may be useful to prepare a user interface in the perspective of the manipulation of the pixels value
 for raster visualization such as true color composite balancing.
@@ -159,6 +161,10 @@ such as statistical functions.
 
 Each bucket width all equals depending on the number of buckets. It can be computed with the following formula:
 `Bucket width = ( max - min ) ÷ count`
+
+The histogram range can be wider than the range of the pixel values.
+For example, GDAL extends the range of the pixel values by half a bucket on each side by default,
+so that the minimum and maximum pixel values are the centers of the first and last bucket.
 
 ![histogram](images/histogram.png)
 

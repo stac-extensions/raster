@@ -144,12 +144,12 @@ In the following value definition example, 185 meters must be substracted from t
 The distribution of pixel values of a band can be provided with a histogram object. Those values are sampled in buckets.
 A histogram object is atomic and all fields are **REQUIRED**.
 
-| Field Name | Type      | Description                                                                                                                                  |
-| ---------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| count      | number    | Number of buckets. MUST be equal to the number of entries in `buckets`.                                                                      |
-| min        | number    | Lower bound of the histogram, i.e. the lower edge of the first bucket. It may differ from the minimum pixel value (see [`statistics`][stats]). |
-| max        | number    | Upper bound of the histogram, i.e. the upper edge of the last bucket. It may differ from the maximum pixel value (see [`statistics`][stats]).  |
-| buckets    | \[number] | Array of integer indicating the number of pixels included in the bucket.                                                                     |
+| Field Name | Type       | Description                                                                                                                                  |
+| ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| count      | integer    | Number of buckets. MUST be equal to the number of entries in `buckets`.                                                                      |
+| min        | number     | Lower bound of the histogram, i.e. the lower edge of the first bucket. It may differ from the minimum pixel value (see [`statistics`][stats]). |
+| max        | number     | Upper bound of the histogram, i.e. the upper edge of the last bucket. It may differ from the maximum pixel value (see [`statistics`][stats]).  |
+| buckets    | \[integer] | Array of integer indicating the number of pixels included in the bucket.                                                                     |
 
 [stats]: https://github.com/radiantearth/stac-spec/blob/master/commons/common-metadata.md#statistics-object
 
